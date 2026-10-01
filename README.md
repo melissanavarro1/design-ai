@@ -16,6 +16,8 @@ Open http://localhost:6006 to browse the component catalog, in light and dark th
 | Component | Variants | Status |
 |---|---|---|
 | Button | filled, tonal, outlined, elevated, text · 5 sizes · round/square | ✅ |
+| TextField | filled, outlined · label, placeholder, supporting text · leading/trailing icon · error, disabled | ✅ |
+| Icon | Any SVG, tinted with the current theme color | ✅ |
 
 ## Tokens
 
