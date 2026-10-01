@@ -6,7 +6,8 @@ used to design screens directly in code.
 - Figma (visual source of truth): https://www.figma.com/design/RpN8wnLTVCQHhArDJDKuQp/Material-3-Design-Kit--Community-
 - The user is a UX/UI designer, not a developer: explain changes in design language
   (variants, tokens, spacing), not technical jargon.
-- Everything in the project (code, comments, docs, UI copy) is written in English.
+- **Language**: always talk to the user in **Spanish**. Everything in the project (code, comments,
+  docs, instructions, UI copy, commit messages) is written in **English**.
 
 ## Structure
 
