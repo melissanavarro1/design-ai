@@ -6,7 +6,7 @@ import { darkTheme, lightTheme } from './theme';
 
 type Props = { mode?: 'light' | 'dark'; children: ReactNode };
 
-/** Envuelve la app (o cada story) con el tema M3. */
+/** Wraps the app (or each story) with the M3 theme. */
 export function ThemeProvider({ mode = 'light', children }: Props) {
   return (
     <MuiThemeProvider theme={mode === 'dark' ? darkTheme : lightTheme}>

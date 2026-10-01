@@ -3,7 +3,7 @@ import { colors, elevation, shape, typography, type ColorScheme, type TypeRole }
 
 declare module '@mui/material/styles' {
   interface Theme {
-    /** Tokens M3 completos: theme.m3.colors.primaryContainer, theme.m3.shape.large, etc. */
+    /** Full M3 tokens: theme.m3.colors.primaryContainer, theme.m3.shape.large, etc. */
     m3: {
       colors: ColorScheme;
       shape: typeof shape;
@@ -16,7 +16,7 @@ declare module '@mui/material/styles' {
   }
 }
 
-/** Convierte un rol tipográfico M3 en estilos CSS. */
+/** Converts an M3 type role into CSS styles. */
 export const typeStyle = (role: TypeRole) => {
   const t = typography[role];
   return {

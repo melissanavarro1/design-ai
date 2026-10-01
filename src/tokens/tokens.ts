@@ -1,9 +1,9 @@
 /**
- * Design tokens del Material 3 Design Kit (Figma).
- * Fuente: variables "M3/sys/light/*", "Static/*", "Corner/*" y "M3/Elevation Light/*".
+ * Design tokens from the Material 3 Design Kit (Figma).
+ * Source: variables "M3/sys/light/*", "Static/*", "Corner/*" and "M3/Elevation Light/*".
  *
- * Este archivo es la ÚNICA fuente de verdad para colores, tipografía, formas y sombras.
- * Ningún componente debe usar valores sueltos (#hex, px) que no vengan de aquí.
+ * This file is the SINGLE source of truth for colors, typography, shapes and shadows.
+ * No component may use hard-coded values (#hex, px) that don't come from here.
  */
 
 export const colors = {
@@ -84,7 +84,7 @@ export const colors = {
 export type ColorScheme = { [K in keyof typeof colors.light]: string };
 export type ColorRole = keyof ColorScheme;
 
-/** Opacidad de las "state layers" (hover, focus, pressed) y del estado deshabilitado. */
+/** Opacity of state layers (hover, focus, pressed) and of the disabled state. */
 export const stateLayers = {
   hover: 0.08,
   focus: 0.1,
@@ -95,7 +95,7 @@ export const stateLayers = {
 
 type TypeStyle = { size: number; lineHeight: number; weight: 400 | 500; tracking: number };
 
-/** Escala tipográfica M3 (Roboto). Tamaños en px, tracking en px. */
+/** M3 type scale (Roboto). Sizes and tracking in px. */
 export const typography = {
   fontFamily: '"Roboto", system-ui, sans-serif',
   displayLarge: { size: 57, lineHeight: 64, weight: 400, tracking: -0.25 },
@@ -117,7 +117,7 @@ export const typography = {
 
 export type TypeRole = Exclude<keyof typeof typography, 'fontFamily'>;
 
-/** Radios de esquina ("Corner/*" en Figma), en px. */
+/** Corner radii ("Corner/*" in Figma), in px. */
 export const shape = {
   none: 0,
   extraSmall: 4,
@@ -128,7 +128,7 @@ export const shape = {
   full: 9999,
 } as const;
 
-/** Sombras ("M3/Elevation Light/*" en Figma). */
+/** Shadows ("M3/Elevation Light/*" in Figma). */
 export const elevation = {
   0: 'none',
   1: '0px 1px 2px 0px rgba(0,0,0,0.3), 0px 1px 3px 1px rgba(0,0,0,0.15)',
@@ -138,5 +138,5 @@ export const elevation = {
   5: '0px 4px 4px 0px rgba(0,0,0,0.3), 0px 8px 12px 6px rgba(0,0,0,0.15)',
 } as const;
 
-/** Escala de espaciado (múltiplos de 4px). */
+/** Spacing scale (multiples of 4px). */
 export const spacing = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64] as const;

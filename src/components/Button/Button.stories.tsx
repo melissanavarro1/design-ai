@@ -6,7 +6,7 @@ const AddIcon = () => (
 );
 
 const meta = {
-  title: 'Componentes/Button',
+  title: 'Components/Button',
   component: Button,
   args: { children: 'Label', variant: 'filled', size: 'small', shape: 'round' },
   argTypes: {
@@ -20,7 +20,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Prueba cada propiedad en el panel de Controls. */
+/** Try every property in the Controls panel. */
 export const Playground: Story = {};
 
 export const WithIcon: Story = { args: { icon: <AddIcon /> } };
@@ -28,7 +28,7 @@ export const WithIcon: Story = { args: { icon: <AddIcon /> } };
 const variants: ButtonVariant[] = ['filled', 'tonal', 'outlined', 'elevated', 'text'];
 const sizes: ButtonSize[] = ['xsmall', 'small', 'medium', 'large', 'xlarge'];
 
-/** Todas las variantes y tamaños, como en la página "Buttons" de Figma. */
+/** All variants and sizes, mirroring the "Buttons" page in Figma. */
 export const AllVariants: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 24 }}>

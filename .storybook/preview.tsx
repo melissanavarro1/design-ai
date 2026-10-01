@@ -4,8 +4,8 @@ import { ThemeProvider } from '../src/theme/ThemeProvider';
 const preview: Preview = {
   globalTypes: {
     mode: {
-      description: 'Tema claro u oscuro',
-      toolbar: { title: 'Tema', icon: 'contrast', items: ['light', 'dark'], dynamicTitle: true },
+      description: 'Light or dark theme',
+      toolbar: { title: 'Theme', icon: 'contrast', items: ['light', 'dark'], dynamicTitle: true },
     },
   },
   initialGlobals: { mode: 'light' },

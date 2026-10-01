@@ -1,35 +1,35 @@
-# Design AI — librería React del Material 3 Design Kit
+# Design AI — React library from the Material 3 Design Kit
 
-Librería de componentes React construida a partir del **Material 3 Design Kit** de Figma,
-usada para diseñar pantallas directamente en código.
+A React component library built from the **Material 3 Design Kit** in Figma,
+used to design screens directly in code.
 
-- Figma (fuente de verdad visual): https://www.figma.com/design/RpN8wnLTVCQHhArDJDKuQp/Material-3-Design-Kit--Community-
-- La usuaria es diseñadora UX/UI, no desarrolladora: explica los cambios en lenguaje de diseño
-  (variantes, tokens, espaciados), no en jerga técnica. Responde en español.
+- Figma (visual source of truth): https://www.figma.com/design/RpN8wnLTVCQHhArDJDKuQp/Material-3-Design-Kit--Community-
+- The user is a UX/UI designer, not a developer: explain changes in design language
+  (variants, tokens, spacing), not technical jargon.
+- Everything in the project (code, comments, docs, UI copy) is written in English.
 
-## Estructura
+## Structure
 
-- `src/tokens/tokens.ts` — colores (light/dark), tipografía, radios, sombras y espaciado. Única fuente de valores.
-- `src/theme/` — tema de Material UI (MUI) generado a partir de los tokens. `theme.m3.*` expone todos los tokens.
-- `src/components/<Nombre>/` — un componente por carpeta: `<Nombre>.tsx` + `<Nombre>.stories.tsx`.
-- `src/index.ts` — exporta todo lo que se puede usar al diseñar.
-- `src/App.tsx` — área de pruebas para diseñar pantallas.
+- `src/tokens/tokens.ts` — colors (light/dark), typography, corner radii, shadows and spacing. The single source of values.
+- `src/theme/` — Material UI (MUI) theme generated from the tokens. `theme.m3.*` exposes every token.
+- `src/components/<Name>/` — one component per folder: `<Name>.tsx` + `<Name>.stories.tsx`.
+- `src/index.ts` — exports everything available when designing.
+- `src/App.tsx` — playground for designing screens.
 
-## Reglas
+## Rules
 
-1. **Nunca uses valores sueltos.** Colores, tamaños de texto, radios y sombras salen siempre de
-   `src/tokens/tokens.ts` (o de `theme.m3.*`). Si falta un token, agrégalo ahí primero.
-2. **Al diseñar pantallas, usa solo componentes de `src/index.ts`.** Si se necesita un componente
-   que no existe, créalo primero como componente de la librería (a partir de Figma) y luego úsalo.
-3. **Nuevos componentes**: lee el nodo en Figma (screenshot + medidas), usa los mismos nombres de
-   propiedades y valores que las variantes de Figma (por ejemplo `variant`, `size`, `shape`),
-   construye sobre MUI cuando exista un equivalente y agrega una story `AllVariants` que replique
-   la página de Figma. Compara visualmente con el screenshot de Figma antes de terminar.
-4. Todo componente debe funcionar en tema claro y oscuro, y tener estados hover, focus, pressed y disabled.
-5. Texto de interfaz en español salvo que se pida otra cosa.
+1. **Never use hard-coded values.** Colors, font sizes, radii and shadows always come from
+   `src/tokens/tokens.ts` (or `theme.m3.*`). If a token is missing, add it there first.
+2. **When designing screens, use only components exported from `src/index.ts`.** If a component
+   is missing, first build it as a library component (from Figma), then use it.
+3. **New components**: read the node in Figma (screenshot + measurements), use the same property
+   names and values as the Figma variants (e.g. `variant`, `size`, `shape`), build on MUI when an
+   equivalent exists, and add an `AllVariants` story that mirrors the Figma page. Compare visually
+   against the Figma screenshot before finishing.
+4. Every component must work in light and dark themes and have hover, focus, pressed and disabled states.
 
-## Comandos
+## Commands
 
-- `npm run storybook` — catálogo de componentes en http://localhost:6006
-- `npm run dev` — área de pruebas en http://localhost:5173
-- `npx tsc -b` — revisar errores de tipos
+- `npm run storybook` — component catalog at http://localhost:6006
+- `npm run dev` — playground at http://localhost:5173
+- `npx tsc -b` — check for type errors

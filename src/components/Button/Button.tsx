@@ -9,18 +9,18 @@ export type ButtonSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 export type ButtonShape = 'round' | 'square';
 
 export type ButtonProps = Omit<ButtonBaseProps, 'children'> & {
-  /** Estilo visual (Figma: Style). */
+  /** Visual style (Figma: Style). */
   variant?: ButtonVariant;
-  /** Tamaño (Figma: Size). */
+  /** Size (Figma: Size). */
   size?: ButtonSize;
-  /** Forma de las esquinas (Figma: Shape). */
+  /** Corner shape (Figma: Shape). */
   shape?: ButtonShape;
-  /** Icono opcional a la izquierda del texto. */
+  /** Optional icon to the left of the label. */
   icon?: ReactNode;
   children: ReactNode;
 };
 
-/** Medidas por tamaño, tomadas del Material 3 Design Kit. */
+/** Measurements per size, taken from the Material 3 Design Kit. */
 const sizes: Record<
   ButtonSize,
   { height: number; paddingX: number; iconSize: number; gap: number; type: TypeRole; squareRadius: number; outline: number }
@@ -62,7 +62,7 @@ const Root = styled(ButtonBase, {
     transition: 'box-shadow 150ms, border-radius 150ms',
     '& .m3-icon': { display: 'inline-flex', fontSize: s.iconSize, width: s.iconSize, height: s.iconSize },
     '& .m3-icon > svg': { width: '100%', height: '100%' },
-    // State layer: capa del color del contenido encima del fondo.
+    // State layer: an overlay in the content color on top of the container.
     '&::before': {
       content: '""',
       position: 'absolute',
@@ -77,7 +77,7 @@ const Root = styled(ButtonBase, {
     '&.Mui-focusVisible': { outline: `3px solid ${c.secondary}`, outlineOffset: 2 },
     '&.Mui-focusVisible::before': { opacity: stateLayers.focus },
     '&:active::before': { opacity: stateLayers.pressed },
-    // Al presionar, las esquinas se vuelven un poco más cuadradas (M3 Expressive).
+    // On press, corners become slightly squarer (M3 Expressive).
     '&:active': { borderRadius: s.squareRadius / 1.5 },
     '&.Mui-disabled': {
       color: alpha(c.onSurface, stateLayers.disabledContent),
@@ -89,8 +89,8 @@ const Root = styled(ButtonBase, {
 });
 
 /**
- * Botón de Material 3.
- * Figma: Material 3 Design Kit → página "Buttons".
+ * Material 3 button.
+ * Figma: Material 3 Design Kit → "Buttons" page.
  */
 export function Button({ variant = 'filled', size = 'small', shape = 'round', icon, children, ...rest }: ButtonProps) {
   return (
