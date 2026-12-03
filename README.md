@@ -2,6 +2,9 @@
 
 A React component library built from the [Material 3 Design Kit](https://www.figma.com/design/RpN8wnLTVCQHhArDJDKuQp/Material-3-Design-Kit--Community-) in Figma, documented in Storybook and designed to be used by AI agents (Claude Code + Figma MCP).
 
+- **Storybook:** https://melissanavarro1.github.io/design-ai/
+- **Figma:** [Material 3 Design Kit](https://www.figma.com/design/RpN8wnLTVCQHhArDJDKuQp/Material-3-Design-Kit--Community-) (Button page → "Button documentation", sections 07 and 08)
+
 ## How Figma, code and Storybook connect
 
 ```
@@ -38,7 +41,7 @@ Open http://localhost:6006 (light and dark themes in the toolbar).
 ## Use the library in another project
 
 ```bash
-npm install github:<your-github-user>/design-ai @mui/material @emotion/react @emotion/styled @fontsource/roboto
+npm install github:melissanavarro1/design-ai @mui/material @emotion/react @emotion/styled @fontsource/roboto
 ```
 
 ```tsx

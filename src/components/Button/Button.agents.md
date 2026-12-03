@@ -17,6 +17,8 @@
 | Figma page | Buttons — node `55141:14168` |
 | Figma docs frame | "Button documentation" — node `60838:27770` |
 | Figma agent rules | Section **07 Agentic documentation** — frame `60998:7245` (same rule IDs as §2) |
+| Repository | https://github.com/melissanavarro1/design-ai |
+| Storybook | https://melissanavarro1.github.io/design-ai/ |
 | M3 reference | https://m3.material.io/components/buttons/overview |
 
 ## 2. Rules
