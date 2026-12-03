@@ -45,7 +45,10 @@ used to design screens directly in code.
   `get_variable_defs` for tokens. Load the `figma-design-to-code` skill first.
 - Write: only to an editable copy of the kit (the Community file is read-only). Load the `figma-use` skill
   before any `use_figma` call.
-- The user's Figma teams are on the Starter plan, which has a low MCP rate limit: prefer one precise call over many.
+- The user's main Figma team ("meli vip") is on the Professional plan with a Full seat; other teams are Starter.
+  Keep the kit file in "meli vip" for higher MCP rate limits, and still prefer one precise call over many.
+- Code Connect requires an Organization or Enterprise plan, so the Figma ↔ code link is kept manually: the
+  "08 Code & MCP" docs section, component descriptions, `<Name>.agents.md` and the Storybook Design tab.
 
 ## Commands
 
