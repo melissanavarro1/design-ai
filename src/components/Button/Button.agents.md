@@ -2,6 +2,7 @@
 
 > Machine-oriented spec for AI agents (Claude Code, Figma MCP, Copilot…) that generate UI with this library.
 > Humans: see the **Docs** tab in Storybook. Read this file **before** placing a `Button` in any screen.
+> Structure follows [`src/docs/component-docs-template.md`](../../docs/component-docs-template.md).
 
 ## 1. Identity
 
@@ -15,149 +16,133 @@
 | Figma file | `RpN8wnLTVCQHhArDJDKuQp` (Material 3 Design Kit) |
 | Figma page | Buttons — node `55141:14168` |
 | Figma docs frame | "Button documentation" — node `60838:27770` |
+| Figma agent rules | Section **07 Agentic documentation** — frame `60998:7245` (same rule IDs as §2) |
 | M3 reference | https://m3.material.io/components/buttons/overview |
 
-## 2. Use it when — and when not
+## 2. Rules
 
-A `Button` **starts an action**: create, submit, save, change something, or open a dialog.
+Every rule has a **stable ID**. The same IDs appear in Figma section 07, and each human-facing section in
+Figma has an "Agent rule" tag pointing to them. Never renumber; retire an ID instead of reusing it.
+Cite the ID when you flag a problem (e.g. "this dialog breaks DD-2").
 
-| The user needs to… | Use | Available here? |
+### USE · Choose the right interaction (Figma section 01)
+
+| ID | Rule | Fails when |
 |---|---|---|
-| Perform an action | `Button` | ✅ |
-| Go to another page or resource | A link (`<a>`), even if it looks prominent | — (plain link) |
-| Set a persistent value (on/off, choice) | Checkbox, radio, switch or toggle button | ❌ not built yet |
-| A compact, recognizable action with no label | Icon button | ❌ not built yet |
-| The single most prominent action on a screen | FAB | ❌ not built yet |
-| A main action plus a menu of related actions | Split button | ❌ not built yet |
-| Several coordinated adjacent actions | Button group | ❌ not built yet |
+| USE-1 | A `Button` starts an action: create, submit, save, change, open a dialog. | — |
+| USE-2 | Going to another page or resource is a link (`<a>`), even when prominent. | `<Button onClick={() => navigate(…)}>` |
+| USE-3 | A persistent value (on/off, choice) is a checkbox, radio, switch or toggle. | A `Button` that stays "selected". |
+| USE-4 | Icon-only → Icon button · main action + menu → Split button · screen-level → FAB · coordinated actions → Button group. | Faking any of these with `Button`. They are **not built yet**: stop and build it from Figma (§6) or tell the user. |
 
-**If the right pattern is not built yet, do not fake it with `Button`.** Stop and build the missing
-component from Figma first (see §8), or tell the user it is missing.
+### EMP · Choose emphasis, not decoration (Figma section 02)
 
-## 3. Choose the variant by emphasis
+| ID | Rule | Fails when |
+|---|---|---|
+| EMP-1 | Pick `variant` by importance: `filled` = primary next step · `tonal` = supporting · `outlined` = secondary / alternative · `text` = cancel, dismiss, minor · `elevated` = only on a busy or patterned background. | Variant picked for looks or available space. |
+| EMP-2 | A shadow (`elevated`) never signals priority. | `elevated` used as "the important one". |
+| EMP-3 | Never hide the key next step among several `text` buttons. | Primary action rendered as `text`. |
 
-Start from the action hierarchy of the region (card, dialog, form, toolbar…), not from decoration.
+Default when unsure: `filled` for the primary action, `text` for Cancel, `tonal` or `outlined` in between.
 
-| `variant` | Emphasis | Use for | Avoid |
+### CFG · Configure the instance (Figma section 03)
+
+| ID | Rule | Fails when |
+|---|---|---|
+| CFG-1 | Configure only through props: `variant`, `size`, `shape`, `icon`, `disabled`. | `style`, `sx` or `className` overriding color, size, radius or padding. |
+| CFG-2 | Same `size` and `shape` inside an action group. Default `size="small"`; `xsmall` for dense toolbars; `medium`+ only for hero / expressive moments. | Mixed sizes or shapes in one group. |
+| CFG-3 | Hovered / Focused / Pressed are automatic interaction states. | Simulating them with props or styles. |
+| CFG-4 | `icon` only when it reinforces the label; leading only; never replaces the label. | Decorative icons, icon-only `Button`. |
+
+### DD · Do / don't (Figma section 05)
+
+| ID | Rule | Fails when | Correct code |
 |---|---|---|---|
-| `filled` | High | The single most important next step (Submit, Publish, Continue). | More than **one** filled button per region. |
-| `tonal` | Medium | A meaningful supporting action (Save draft). | Letting it overpower the primary action. |
-| `outlined` | Medium | A secondary or alternative action next to a filled one (Preview, Back). | Making it look like an input or a selected state. |
-| `elevated` | Depth | An action that must separate from a busy or patterned background. | Using the shadow to signal priority. |
-| `text` | Low | Cancel, dismiss, minor commands in dialogs and cards. | Hiding the key next step among several text buttons. |
+| DD-1 | Label = verb + object, sentence case, one line. | “OK”, “Yes”, “Submit”, “Click here”, ALL CAPS, full sentences. | `<Button>Save changes</Button>` |
+| DD-2 | Max **1** `filled` per action group. Supporting = `tonal` (or `outlined`), Cancel = `text`. Order low → high emphasis, primary last. | Two or more `filled` buttons side by side. | `text` Cancel · `tonal` Save draft · `filled` Publish |
+| DD-3 | Every `disabled` button has a visible text reason or next step in the same row or directly below it. | No text nearby, reason only in a tooltip, `disabled` used as loading. | `<Button disabled>Continue</Button>` + “Add a delivery address to continue.” |
+| DD-4 | Related actions stay together; labels don't change between states; a destructive action that is hard to undo asks for confirmation. | “Delete” runs immediately with no confirmation. | — |
 
-Default when unsure: `filled` for the primary action, `text` for Cancel, `outlined` or `tonal` for anything in between.
+### A11Y · States and accessibility (Figma section 06)
 
-## 4. Props contract
+| ID | Rule | Fails when |
+|---|---|---|
+| A11Y-1 | Native `<button>` (built in): Tab focus, Enter / Space activation, logical focus order. | Clickable `div`; `tabIndex` hacks. |
+| A11Y-2 | Keyboard focus indicator (3 px `secondary`, 2 px offset) always visible. | `overflow: hidden` right at the button edge, `outline: none`. |
+| A11Y-3 | Accessible name includes the visible label; `aria-label` only to add context. | `aria-label` that differs from the label. |
+| A11Y-4 | Contrast comes from tokens (label ≥ 4.5:1, focus ≥ 3:1); never color alone. | Overridden colors. |
+| A11Y-5 | Target ≥ 24 × 24 px (WCAG 2.2 AA); aim for 48 × 48 on touch. `xsmall` (32 px) on touch needs extra spacing. | Cramped `xsmall` buttons in touch UIs. |
+| A11Y-6 | `disabled` ≠ loading: while an action runs, block double submission and announce progress. | `disabled` as the only loading feedback. |
+
+## 3. Props contract
 
 | Prop | Type | Default | Figma property | Notes |
 |---|---|---|---|---|
-| `variant` | `'filled' \| 'tonal' \| 'outlined' \| 'elevated' \| 'text'` | `'filled'` | Component family: Button / tonal / outline / elevated / text | See §3. |
-| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'` | `'small'` | Size: XSmall / Small / Medium / Large / XLarge | Heights 32 / 40 / 56 / 96 / 136 px. |
-| `shape` | `'round' \| 'square'` | `'round'` | Type: Round / Square | Keep the same shape within a group. |
-| `icon` | `ReactNode` | — | Show icon + Icon swap | Leading icon only. 20–40 px, set by `size`. |
-| `children` | `ReactNode` | **required** | Label text | The visible action label. |
-| `disabled` | `boolean` | `false` | State: Disabled | See §6. |
+| `variant` | `'filled' \| 'tonal' \| 'outlined' \| 'elevated' \| 'text'` | `'filled'` | Component family: Button / tonal / outline / elevated / text | EMP-1. |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'` | `'small'` | Size: XSmall / Small / Medium / Large / XLarge | Heights 32 / 40 / 56 / 96 / 136 px. CFG-2. |
+| `shape` | `'round' \| 'square'` | `'round'` | Type: Round / Square | CFG-2. |
+| `icon` | `ReactNode` | — | Show icon + Icon swap | Leading icon, 20–40 px set by `size`. CFG-4. |
+| `children` | `ReactNode` | **required** | Label text | DD-1. |
+| `disabled` | `boolean` | `false` | State: Disabled | DD-3, A11Y-6. |
 | `onClick`, `type`, `href`, `aria-*`… | MUI `ButtonBase` props | — | — | Passed through. |
 
-States **Hovered / Focused / Pressed** in Figma are interaction states. They are **automatic** in code: never
-simulate them with props or custom styles. Figma's "Show focus indicator" is a documentation toggle only.
+Figma's "Show focus indicator" is a documentation toggle only (CFG-3).
 
-**Size guidance:** `small` is the default for app UI (forms, dialogs, cards). `xsmall` for dense toolbars.
-`medium` and up are for hero or expressive moments; never mix sizes inside one action group.
-
-## 5. Label rules
-
-- Verb + object, sentence case: “Save changes”, “Create project”, “Add to cart”.
-- Never “OK”, “Click here”, “Submit form now please”, or ALL CAPS.
-- Short enough to fit on one line; let the label set the width (no fixed widths).
-- The icon reinforces the label; it never replaces it. For icon-only, use an Icon button (§2).
-
-## 6. States and accessibility
-
-- Renders a native `<button>`: Tab focus, Enter / Space activation come for free. Keep a logical order.
-- Keyboard focus shows a 3 px `secondary` outline with 2 px offset. Never remove it; leave room so it is not clipped (no `overflow: hidden` right at the button's edge).
-- `disabled` = the action is **unavailable**. Always place the reason or next step nearby
-  (e.g. “Add a delivery address to continue.”). Never rely on a tooltip on a disabled button.
-- `disabled` is **not** a loading state. While an action runs, prevent double submission and announce progress.
-- The accessible name must include the visible label. Pass `aria-label` only when it adds context.
-- Contrast is guaranteed by the tokens (labels ≥ 4.5:1, focus ≥ 3:1). Never override colors.
-- Target size: WCAG 2.2 AA minimum 24 × 24 px; aim for 48 × 48 on touch. `xsmall` (32 px tall) in touch UIs needs extra spacing around it.
-
-## 7. Composition
+## 4. Composition
 
 ```tsx
-// Dialog / form footer: low → high emphasis, primary last, aligned to the end.
+// Dialog / form footer: low → high emphasis, primary last, aligned to the end (DD-2).
 <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
   <Button variant="text">Cancel</Button>
   <Button variant="tonal">Save draft</Button>
   <Button>Publish</Button>
 </div>
 
-// Unavailable action with an explanation.
+// Unavailable action with an explanation (DD-3).
 <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
   <Button disabled>Continue</Button>
   <Typography variant="body2" color="text.secondary">Add a delivery address to continue.</Typography>
 </div>
 
-// Leading icon (use the library's Icon component for SVG files).
+// Leading icon (CFG-4). Use the library's Icon component for SVG files.
 <Button variant="outlined" icon={<Icon src={addIcon} />}>Create project</Button>
 ```
-
-### Do / don't rules (DD-n)
-
-These rules mirror the **Agent rule** boxes in Figma section **05 Do / don't** (frame `60838:28103`).
-Keep the IDs and wording in sync on both sides.
-
-| ID | Rule | Fails when | Correct code |
-|---|---|---|---|
-| DD-1 | Label = verb + object, sentence case, one line. | “OK”, “Yes”, “Submit”, “Click here”, ALL CAPS, full sentences. | `<Button>Save changes</Button>` |
-| DD-2 | Max **1** `filled` per action group. Supporting = `tonal` (or `outlined`), dismiss / Cancel = `text`. Order low → high emphasis, primary last. Same `size` and `shape` in the group. | Two or more `filled` buttons side by side. | `text` Cancel · `tonal` Save draft · `filled` Publish |
-| DD-3 | Every `disabled` button has a visible text reason or next step in the same row or directly below it. | No text nearby, the reason only in a tooltip, or `disabled` used as a loading state. | `<Button disabled>Continue</Button>` + “Add a delivery address to continue.” |
 
 ### Anti-patterns
 
 ```tsx
-<Button>Cancel</Button><Button>Save draft</Button><Button>Publish</Button>   // ❌ three filled = no hierarchy
-<Button>OK</Button>                                                           // ❌ vague label
-<Button onClick={() => navigate('/settings')}>View settings</Button>         // ❌ navigation → use a link
-<Button icon={<Icon src={heart} />}>{''}</Button>                            // ❌ icon-only → Icon button
-<Button style={{ background: '#ff0000', height: 44 }}>Delete</Button>        // ❌ hard-coded values, breaks tokens
-<Button disabled>Continue</Button>                                            // ❌ silent dead end, no reason
+<Button>Cancel</Button><Button>Save draft</Button><Button>Publish</Button>   // ❌ DD-2
+<Button>OK</Button>                                                           // ❌ DD-1
+<Button onClick={() => navigate('/settings')}>View settings</Button>         // ❌ USE-2
+<Button icon={<Icon src={heart} />}>{''}</Button>                            // ❌ USE-4
+<Button style={{ background: '#ff0000', height: 44 }}>Delete</Button>        // ❌ CFG-1
+<Button disabled>Continue</Button>                                            // ❌ DD-3
 ```
 
-## 8. Figma ↔ code workflow (MCP)
-
-Use the **Figma MCP server** to keep this component in sync with the design kit.
-
-1. **Read the design**: `get_design_context` with `fileKey=RpN8wnLTVCQHhArDJDKuQp` and the node of the family you are changing:
-   - Button (filled) `57994:2227` · tonal `58651:11237` · outline `58650:10213` · elevated `58650:9294` · text `58650:8094`
-   - Use one variant node (not the whole page) to get full-fidelity code and a screenshot.
-2. **Read the tokens**: `get_variable_defs` on the same node. Any color, type or radius change goes into
-   `src/tokens/tokens.ts` first — never into `Button.tsx`.
-3. **Implement**: translate the Figma output into this component's styled API. Do not paste the generated
-   Tailwind code; do not add new props unless the Figma component has a matching property.
-4. **Verify**: run `npx tsc -b`, open Storybook (`npm run storybook` → `Components/Button`), compare
-   `AllVariants` against the Figma screenshot in light and dark themes.
-5. **Document**: update this file and `Button.mdx` when behavior or props change.
-
-To push a design back **into** Figma (`use_figma`), the target file must be an editable copy — the
-Community kit is read-only. Load the `figma-use` skill before any write.
-
-### Known Figma ↔ code differences (to validate)
+## 5. Known Figma ↔ code differences (to validate)
 
 - Figma set "Button - outline" spells its State option `Presssed` (typo). Code has no such prop; rename in Figma.
-- Figma's `Show icon` defaults to **on**; in code the icon is opt-in (no `icon` prop = no icon). This is intentional:
-  only add an icon when it reinforces the label.
-- The Figma "Button documentation" frame mirrors this guide in sections **07 Agentic documentation** and
-  **08 Code & MCP**, and each Button component set description points back to this file. Keep them in sync.
+- Figma's `Show icon` defaults to **on**; in code the icon is opt-in (no `icon` prop = no icon). Intentional (CFG-4).
 
-## 9. Agent checklist before finishing
+## 6. Figma ↔ code workflow (MCP)
 
-- [ ] DD-2: exactly one `filled` button per action group (or none).
+1. **Read the design**: `get_design_context` with `fileKey=RpN8wnLTVCQHhArDJDKuQp` on one variant node:
+   Button (filled) `57994:2227` · tonal `58651:11237` · outline `58650:10213` · elevated `58650:9294` · text `58650:8094`.
+2. **Read the tokens**: `get_variable_defs` on the same node. Color, type or radius changes go into
+   `src/tokens/tokens.ts` first — never into `Button.tsx`.
+3. **Implement**: translate the Figma output into this component's styled API. Do not paste generated
+   Tailwind code; do not add props without a matching Figma property.
+4. **Verify**: `npx tsc -b`, then Storybook (`npm run storybook` → `Components/Button`); compare
+   `AllVariants` with the Figma screenshot in light and dark themes.
+5. **Document**: when a rule changes, update **both** this file (§2) and Figma section 07 with the same ID.
+
+Writing to Figma (`use_figma`) needs an editable copy of the kit and the `figma-use` skill.
+
+## 7. Agent checklist before finishing
+
+- [ ] USE-1…4: the action is really a button (not a link, selection or missing pattern).
+- [ ] EMP-1, DD-2: exactly one `filled` per action group, the rest by emphasis.
 - [ ] DD-1: every label is a verb + object in sentence case.
-- [ ] Navigation uses links; selection uses selection controls.
 - [ ] DD-3: every `disabled` button has a visible reason nearby.
-- [ ] No hard-coded colors, sizes or radii; only `variant` / `size` / `shape`.
-- [ ] Same `size` and `shape` within each action group.
+- [ ] CFG-1, CFG-2: only props, no style overrides; same `size` and `shape` per group.
+- [ ] A11Y-2: focus ring not clipped.
 - [ ] Checked in Storybook in light and dark themes.

@@ -37,6 +37,9 @@ used to design screens directly in code.
 5. **Before using a component in a screen, read its `<Name>.agents.md`** and follow its rules and checklist.
 6. **Every component ships with docs**: a `<Name>.mdx` page and a `<Name>.agents.md` guide (use the Button
    ones as the template). Base the content on the component's documentation in Figma when it exists.
+   Follow `src/docs/component-docs-template.md`: every rule has a stable ID (USE, EMP, CFG, DD, A11Y), is written
+   once in Figma section 07 "Agentic documentation" and in `<Name>.agents.md` §2, and human sections only point to
+   it with the "Docs / Agent rule tag" component. Cite rule IDs when reviewing a screen.
 
 ## Figma & MCP
 
