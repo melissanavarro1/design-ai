@@ -13,7 +13,13 @@ used to design screens directly in code.
 
 - `src/tokens/tokens.ts` — colors (light/dark), typography, corner radii, shadows and spacing. The single source of values.
 - `src/theme/` — Material UI (MUI) theme generated from the tokens. `theme.m3.*` exposes every token.
-- `src/components/<Name>/` — one component per folder: `<Name>.tsx` + `<Name>.stories.tsx`.
+- `src/components/<Name>/` — one component per folder:
+  - `<Name>.tsx` — the component.
+  - `<Name>.stories.tsx` — Storybook stories (`Playground`, `AllVariants`…).
+  - `<Name>.mdx` — human docs page in Storybook (usage, emphasis, anatomy, do/don't, accessibility, code).
+  - `<Name>.agents.md` — **agent guide**: when to use it, props contract, Figma ↔ code mapping, MCP workflow,
+    anti-patterns and a checklist. Rendered inside the `.mdx` page, so humans and agents read the same text.
+- `src/docs/DocBlocks.tsx` — helpers for docs pages (`Preview`, `Do`, `Dont`, `GuidancePair`).
 - `src/index.ts` — exports everything available when designing.
 - `src/App.tsx` — playground for designing screens.
 
@@ -28,6 +34,18 @@ used to design screens directly in code.
    equivalent exists, and add an `AllVariants` story that mirrors the Figma page. Compare visually
    against the Figma screenshot before finishing.
 4. Every component must work in light and dark themes and have hover, focus, pressed and disabled states.
+5. **Before using a component in a screen, read its `<Name>.agents.md`** and follow its rules and checklist.
+6. **Every component ships with docs**: a `<Name>.mdx` page and a `<Name>.agents.md` guide (use the Button
+   ones as the template). Base the content on the component's documentation in Figma when it exists.
+
+## Figma & MCP
+
+- File key: `RpN8wnLTVCQHhArDJDKuQp`. Node IDs for each component live in its `<Name>.agents.md`.
+- Read: `get_design_context` on a **single variant node** (a whole page returns sparse metadata), plus
+  `get_variable_defs` for tokens. Load the `figma-design-to-code` skill first.
+- Write: only to an editable copy of the kit (the Community file is read-only). Load the `figma-use` skill
+  before any `use_figma` call.
+- The user's Figma teams are on the Starter plan, which has a low MCP rate limit: prefer one precise call over many.
 
 ## Commands
 

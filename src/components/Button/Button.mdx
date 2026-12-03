@@ -1,0 +1,209 @@
+import { Meta, Title, Subtitle, Primary, Controls, Canvas, Markdown } from '@storybook/addon-docs/blocks';
+import { Typography } from '@mui/material';
+import * as ButtonStories from './Button.stories';
+import { Button } from './Button';
+import { Preview, Do, Dont, GuidancePair } from '../../docs/DocBlocks';
+import agentGuide from './Button.agents.md?raw';
+
+<Meta of={ButtonStories} />
+
+<Title>Button</Title>
+
+<Subtitle>Buttons help people take actions, such as sending an email, sharing a document, or liking a comment.</Subtitle>
+
+Use a clear label and an intentional level of emphasis to make the next step easy to understand.
+
+- **Figma:** [Material 3 Design Kit → Buttons](https://www.figma.com/design/RpN8wnLTVCQHhArDJDKuQp/Material-3-Design-Kit--Community-?node-id=55141-14168)
+- **Material guidance:** [m3.material.io/components/buttons](https://m3.material.io/components/buttons/overview)
+- **Source:** `src/components/Button/Button.tsx`
+
+<Primary />
+
+<Controls />
+
+---
+
+## 1. Choose the right interaction
+
+Use a button when a person needs to **initiate an action**, not just navigate or express a preference.
+
+| Pattern | Purpose | Example |
+|---|---|---|
+| **Button** → take an action | Create, submit, save or change something. Also for opening a dialog. | “Save changes” |
+| **Link** → go somewhere | Navigate to another page, resource or location, even when visually prominent. | “View account settings ↗” |
+| **Selection control** → set a value | Checkbox, radio, switch or toggle for a persistent choice. A selected toggle is not a pressed button. | “Following” |
+
+## 2. Choose emphasis, not decoration
+
+Start with the action hierarchy. Use **one clear primary action per region** and quieter treatments for supporting choices.
+
+<Preview>
+  <Button variant="filled">Publish</Button>
+  <Button variant="tonal">Save draft</Button>
+  <Button variant="outlined">Preview</Button>
+  <Button variant="elevated">Create project</Button>
+  <Button variant="text">Cancel</Button>
+</Preview>
+
+| Variant | Emphasis | Use for | Avoid |
+|---|---|---|---|
+| `filled` | High | The most important next step in a region, such as submitting or completing a task. | Several equally prominent filled actions competing in one group. |
+| `tonal` | Medium | A meaningful supporting action that needs more presence than an outline or text action. | Letting a supporting action overpower the primary task. |
+| `outlined` | Medium | A secondary or alternative action that should remain easy to find beside a filled button. | Treating its border as an input-field or selection-control affordance. |
+| `elevated` | Depth | An action that needs separation from a patterned or visually busy background. | Using a shadow to establish action priority. |
+| `text` | Low | A less prominent action, such as cancel, dismiss or a supporting command in a dialog. | Hiding the key next step among several low-emphasis text actions. |
+
+<Canvas of={ButtonStories.AllVariants} />
+
+## 3. Properties
+
+| Prop | Values | Figma property | Advice |
+|---|---|---|---|
+| `variant` | filled · tonal · outlined · elevated · text | Component family | Choose the family for the intended emphasis. |
+| `shape` | round · square | Type | Keep shape consistent within an action group. |
+| `size` | xsmall · small · medium · large · xlarge | Size | Match context and density. `small` is the default for app UI. |
+| `disabled` | true · false | State = Disabled | Hover, focus and pressed states are automatic. |
+| `children` | text | Label text | Prefer a short verb + object: “Save changes”, not “OK”. |
+| `icon` | any icon | Show icon · Icon swap | Add an icon only when it reinforces the action. |
+
+### Sizes and shapes
+
+<Preview>
+  <Button size="xsmall">Create</Button>
+  <Button size="small">Create</Button>
+  <Button size="medium">Create</Button>
+  <Button size="large">Create</Button>
+  <Button size="xlarge">Create</Button>
+</Preview>
+
+<Canvas of={ButtonStories.Square} />
+
+Size is component geometry, not an accessibility target specification (see §6).
+
+## 4. Anatomy
+
+| # | Part | Purpose |
+|---|---|---|
+| 1 | **Container** | The visual boundary. It carries shape, fill and, where applicable, outline or elevation. |
+| 2 | **Label** | A concise action name. Let the label determine width rather than forcing a fixed width. |
+| 3 | **Leading icon** (optional) | Reinforces the label. Don't substitute an icon for the action name. |
+| 4 | **Padding & gap** | Insets around the content and the gap between icon and label come from the selected size. |
+| 5 | **State layer** | An interaction overlay inside the container (hover, focus, pressed). It is not a selected state. |
+| 6 | **Focus indicator** | A separate 3 px outer outline that makes keyboard focus visible. Leave room so it is not clipped. |
+
+## 5. Do / don't
+
+Pair clear intent with clear presentation. These recommendations apply across all five variants.
+
+<GuidancePair>
+  <Do title="Name the action" example={<Button>Save changes</Button>}>
+    Use concise, verb-led labels that describe the result. Prefer “Save changes” over an ambiguous confirmation.
+  </Do>
+  <Dont title="Avoid vague or overloaded labels" example={<Button>OK</Button>}>
+    “OK”, “Click here” and long sentences make the outcome harder to predict. Keep the label specific and scannable.
+  </Dont>
+</GuidancePair>
+
+<GuidancePair>
+  <Do
+    title="Make the next step unmistakable"
+    example={
+      <>
+        <Button variant="text">Cancel</Button>
+        <Button variant="tonal">Save draft</Button>
+        <Button>Publish</Button>
+      </>
+    }
+  >
+    Give Publish the strongest emphasis. Keep Save draft supportive and Cancel quiet; use consistent sizing and grouping.
+  </Do>
+  <Dont
+    title="Don’t give every action equal priority"
+    example={
+      <>
+        <Button>Cancel</Button>
+        <Button>Save draft</Button>
+        <Button>Publish</Button>
+      </>
+    }
+  >
+    Several filled buttons compete for attention. Choose emphasis by importance, not by how much space is available.
+  </Dont>
+</GuidancePair>
+
+<GuidancePair>
+  <Do
+    title="Explain what enables the action"
+    example={
+      <>
+        <Button disabled>Continue</Button>
+        <Typography variant="body2" color="text.secondary">Add a delivery address to continue.</Typography>
+      </>
+    }
+  >
+    Use disabled only when an action is unavailable. Place a reason or next step nearby so people can recover.
+  </Do>
+  <Dont title="Don’t create a silent dead end" example={<Button disabled>Continue</Button>}>
+    A disabled control without explanation leaves people guessing. Don’t rely on a tooltip on an unfocusable button.
+  </Dont>
+</GuidancePair>
+
+Keep behavior predictable: place related actions together, preserve labels across interaction states, and ask for confirmation when a destructive action is difficult to undo.
+
+## 6. States and accessibility
+
+| State | Meaning |
+|---|---|
+| **Enabled** | Available and ready to act. |
+| **Hovered** | Pointer feedback; not a persistent choice. |
+| **Focused** | Keyboard location, with the focus indicator visible. Try it: press <kbd>Tab</kbd> in the preview above. |
+| **Pressed** | Momentary feedback during activation. Corners morph slightly (M3 Expressive). |
+| **Disabled** | Unavailable. Explain the reason nearby. |
+
+Selected belongs to toggle buttons, not to the standard Button family.
+
+**Accessibility checklist**
+
+- **Keyboard & semantics** — Renders a native `<button>`: Tab focus, Enter / Space activation. Use a logical focus order.
+- **Visible focus** — Keep the keyboard indicator visible and unobscured. Hover feedback does not replace keyboard focus.
+- **Accessible names** — The accessible name should include the visible label. For icon-only actions, use the Icon button pattern.
+- **Contrast & non-color cues** — Labels 4.5:1, UI and focus 3:1 (guaranteed by the tokens). Never communicate an outcome by color alone.
+- **Targets** — WCAG 2.2 AA minimum 24 × 24 px; aim for 48 × 48 dp on Android or 44 × 44 pt on iOS.
+- **Unavailable & in-progress actions** — Explain prerequisites. While an action runs, prevent duplicate submission and announce progress; don’t use disabled as a loading pattern.
+
+### When a standard button isn’t the right fit
+
+- **Split button** → a main action + related menu.
+- **Toggle** → persistent selection.
+- **Icon button** → a recognizable compact action with an accessible name.
+- **FAB** → a prominent screen-level action.
+- **Button group** → coordinated adjacent actions.
+
+These patterns are in the Figma kit but not yet in this library.
+
+---
+
+## 7. Code
+
+```tsx
+import { Button, Icon } from '../index'; // always import from the library entry point, src/index.ts
+
+<Button>Save changes</Button>
+<Button variant="tonal" size="medium" shape="square">Save draft</Button>
+<Button variant="outlined" icon={<Icon src={addIcon} />}>Create project</Button>
+<Button variant="text" onClick={onCancel}>Cancel</Button>
+<Button type="submit" disabled={!isValid}>Continue</Button>
+```
+
+- Always use `variant`, `size` and `shape`. Never override colors, heights or radii with `style` or `sx`.
+- All MUI `ButtonBase` props are supported (`onClick`, `type`, `href`, `aria-*`, `disabled`…).
+- Colors come from `src/tokens/tokens.ts`, so the button adapts to light and dark themes automatically.
+
+---
+
+## 8. Agentic documentation & MCP instructions
+
+The guide below lives in `src/components/Button/Button.agents.md`, next to the component. It is the **single
+source of truth for AI agents** (Claude Code, Figma MCP, etc.): agents read the file, and this page renders the same text.
+
+<Markdown>{agentGuide}</Markdown>
