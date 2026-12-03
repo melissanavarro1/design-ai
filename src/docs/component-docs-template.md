@@ -7,9 +7,9 @@ Reference implementation: **Button** (Figma "Button documentation" frame `60838:
 ## Principle
 
 - **Humans** read the guideline sections (examples, do/don't, anatomy).
-- **Agents** read one place: section **07 Agentic documentation** in Figma and `<Name>.agents.md` in code.
-- Every rule is written **once**, with a stable ID, in the agent section. Human sections only point to it
-  with an **Agent rule tag**. No duplicated rule text.
+- **Agents** read `<Name>.rules.md` (also shown in Figma section **07 Agentic documentation**) and `<Name>.agents.md`.
+- Every rule is written **once**, with a stable ID, in `<Name>.rules.md` (the source of truth). Figma section 07
+  shows the identical text in its Rules block. Human sections only point to it with an **Agent rule tag**.
 
 ## Figma documentation frame
 
@@ -50,13 +50,7 @@ Figma file · page node · Code path · Status · Last synced (date)
 Component sets, variant properties and values, component properties, default variant, key sizes.
 
 ## Rules
-Format: ID  rule  — Fail: when it is broken  — Code: correct usage
-IDs are stable: never renumber; retire an ID instead of reusing it.
-### USE · … (section 01)
-### EMP · … (section 02)
-### CFG · … (section 03)
-### DD · … (section 05)
-### A11Y · … (section 06)
+(exact copy of <Name>.rules.md)
 
 ## Interaction evidence
 What the file proves (prototype reactions) and what must be verified in code.
@@ -78,19 +72,30 @@ Figma ↔ code differences and open questions.
 
 ## Code files
 
+`<Name>.rules.md` — the rules, as a markdown list. Format (see `Button.rules.md`):
+
+```
+### DD · Do / don't (Figma section 05)
+
+- DD-1 · Rule in one sentence, Figma names first (code: React equivalent).
+  - Fail: concrete, detectable examples.
+  - Code: `correct usage`
+```
+
 `<Name>.agents.md` follows the Button structure:
 
-1. Identity (paths, Figma nodes, section 07 frame)
-2. Rules — same IDs and wording as Figma section 07, as tables
+1. Identity (paths, Figma nodes, rules file)
+2. Rules — points to `<Name>.rules.md`
 3. Props contract (prop ↔ Figma property, with rule IDs)
 4. Composition (good code + anti-patterns tagged with rule IDs)
 5. Known Figma ↔ code differences
 6. Figma ↔ code workflow (MCP)
 7. Agent checklist (by rule ID)
 
-`<Name>.mdx` renders `<Name>.agents.md` in its last section, so Storybook shows the same rules.
+`<Name>.mdx` renders `<Name>.rules.md` and `<Name>.agents.md` in its last section, so Storybook shows the same rules.
 
 ## Keeping it in sync
 
-When a rule changes: edit Figma section 07 **and** `<Name>.agents.md` §2 with the same ID, then update
-the Agent rule tags if the ID range of a section changed.
+When a rule changes: edit `<Name>.rules.md` first, then replace the Rules block of Figma section 07 with the
+file's exact text (via `use_figma`, and read it back to confirm it is identical). Update the Agent rule tags if
+the ID range of a section changed. Never edit rule text only in Figma.

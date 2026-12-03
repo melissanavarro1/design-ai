@@ -4,6 +4,7 @@ import * as ButtonStories from './Button.stories';
 import { Button } from './Button';
 import { Preview, Do, Dont, GuidancePair } from '../../docs/DocBlocks';
 import agentGuide from './Button.agents.md?raw';
+import agentRules from './Button.rules.md?raw';
 
 <Meta of={ButtonStories} />
 
@@ -205,5 +206,7 @@ import { Button, Icon } from '../index'; // always import from the library entry
 
 The guide below lives in `src/components/Button/Button.agents.md`, next to the component. It is the **single
 source of truth for AI agents** (Claude Code, Figma MCP, etc.): agents read the file, and this page renders the same text.
+
+<Markdown>{agentRules}</Markdown>
 
 <Markdown>{agentGuide}</Markdown>
