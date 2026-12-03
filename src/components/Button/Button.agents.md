@@ -104,6 +104,17 @@ simulate them with props or custom styles. Figma's "Show focus indicator" is a d
 <Button variant="outlined" icon={<Icon src={addIcon} />}>Create project</Button>
 ```
 
+### Do / don't rules (DD-n)
+
+These rules mirror the **Agent rule** boxes in Figma section **05 Do / don't** (frame `60838:28103`).
+Keep the IDs and wording in sync on both sides.
+
+| ID | Rule | Fails when | Correct code |
+|---|---|---|---|
+| DD-1 | Label = verb + object, sentence case, one line. | “OK”, “Yes”, “Submit”, “Click here”, ALL CAPS, full sentences. | `<Button>Save changes</Button>` |
+| DD-2 | Max **1** `filled` per action group. Supporting = `tonal` (or `outlined`), dismiss / Cancel = `text`. Order low → high emphasis, primary last. Same `size` and `shape` in the group. | Two or more `filled` buttons side by side. | `text` Cancel · `tonal` Save draft · `filled` Publish |
+| DD-3 | Every `disabled` button has a visible text reason or next step in the same row or directly below it. | No text nearby, the reason only in a tooltip, or `disabled` used as a loading state. | `<Button disabled>Continue</Button>` + “Add a delivery address to continue.” |
+
 ### Anti-patterns
 
 ```tsx
@@ -143,10 +154,10 @@ Community kit is read-only. Load the `figma-use` skill before any write.
 
 ## 9. Agent checklist before finishing
 
-- [ ] Exactly one `filled` button per region (or none).
-- [ ] Every label is a verb + object in sentence case.
+- [ ] DD-2: exactly one `filled` button per action group (or none).
+- [ ] DD-1: every label is a verb + object in sentence case.
 - [ ] Navigation uses links; selection uses selection controls.
-- [ ] Every `disabled` button has a visible reason nearby.
+- [ ] DD-3: every `disabled` button has a visible reason nearby.
 - [ ] No hard-coded colors, sizes or radii; only `variant` / `size` / `shape`.
 - [ ] Same `size` and `shape` within each action group.
 - [ ] Checked in Storybook in light and dark themes.
