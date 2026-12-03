@@ -1,6 +1,7 @@
 /**
  * Design tokens from the Material 3 Design Kit (Figma).
- * Source: variables "M3/sys/light/*", "Static/*", "Corner/*" and "M3/Elevation Light/*".
+ * Source: variables "Schemes/*" (M3 collection, modes "Light" and "Dark"), "Static/*", "Corner/*"
+ * and "M3/Elevation Light/*". Synced with Figma on 2026-12-03 (blue primary).
  *
  * This file is the SINGLE source of truth for colors, typography, shapes and shadows.
  * No component may use hard-coded values (#hex, px) that don't come from here.
@@ -8,14 +9,14 @@
 
 export const colors = {
   light: {
-    primary: '#6750A4',
+    primary: '#0856CF',
     onPrimary: '#FFFFFF',
-    primaryContainer: '#EADDFF',
-    onPrimaryContainer: '#4F378B',
-    secondary: '#625B71',
+    primaryContainer: '#DAE2FF',
+    onPrimaryContainer: '#0040A1',
+    secondary: '#585E72',
     onSecondary: '#FFFFFF',
-    secondaryContainer: '#E8DEF8',
-    onSecondaryContainer: '#4A4459',
+    secondaryContainer: '#DCE1F9',
+    onSecondaryContainer: '#41475A',
     tertiary: '#7D5260',
     onTertiary: '#FFFFFF',
     tertiaryContainer: '#FFD8E4',
@@ -23,7 +24,7 @@ export const colors = {
     error: '#B3261E',
     onError: '#FFFFFF',
     errorContainer: '#F9DEDC',
-    onErrorContainer: '#8C1D18',
+    onErrorContainer: '#852221',
     surface: '#FEF7FF',
     onSurface: '#1D1B20',
     surfaceVariant: '#E7E0EC',
@@ -39,19 +40,19 @@ export const colors = {
     outlineVariant: '#CAC4D0',
     inverseSurface: '#322F35',
     inverseOnSurface: '#F5EFF7',
-    inversePrimary: '#D0BCFF',
+    inversePrimary: '#B2C5FF',
     shadow: '#000000',
     scrim: '#000000',
   },
   dark: {
-    primary: '#D0BCFF',
-    onPrimary: '#381E72',
-    primaryContainer: '#4F378B',
-    onPrimaryContainer: '#EADDFF',
-    secondary: '#CCC2DC',
-    onSecondary: '#332D41',
-    secondaryContainer: '#4A4458',
-    onSecondaryContainer: '#E8DEF8',
+    primary: '#B2C5FF',
+    onPrimary: '#002B72',
+    primaryContainer: '#0040A1',
+    onPrimaryContainer: '#DAE2FF',
+    secondary: '#C0C6DD',
+    onSecondary: '#293042',
+    secondaryContainer: '#414759',
+    onSecondaryContainer: '#DCE1F9',
     tertiary: '#EFB8C8',
     onTertiary: '#492532',
     tertiaryContainer: '#633B48',
@@ -75,7 +76,7 @@ export const colors = {
     outlineVariant: '#49454F',
     inverseSurface: '#E6E0E9',
     inverseOnSurface: '#322F35',
-    inversePrimary: '#6750A4',
+    inversePrimary: '#0856CF',
     shadow: '#000000',
     scrim: '#000000',
   },
