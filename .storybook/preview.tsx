@@ -1,3 +1,5 @@
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
 import type { Preview } from '@storybook/react-vite';
 import { ThemeProvider } from '../src/theme/ThemeProvider';
 

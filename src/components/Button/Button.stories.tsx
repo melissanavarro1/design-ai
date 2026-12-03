@@ -8,6 +8,10 @@ const AddIcon = () => (
 const meta = {
   title: 'Components/Button',
   component: Button,
+  parameters: {
+    // "Design" tab: the component in Figma (Material 3 Design Kit).
+    design: { type: 'figma', url: 'https://www.figma.com/design/RpN8wnLTVCQHhArDJDKuQp/Material-3-Design-Kit--Community-?node-id=57994-2227' },
+  },
   args: { children: 'Label', variant: 'filled', size: 'small', shape: 'round' },
   argTypes: {
     variant: { control: 'inline-radio', options: ['filled', 'tonal', 'outlined', 'elevated', 'text'] },

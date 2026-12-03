@@ -52,3 +52,11 @@ used to design screens directly in code.
 - `npm run storybook` — component catalog at http://localhost:6006
 - `npm run dev` — playground at http://localhost:5173
 - `npx tsc -b` — check for type errors
+- `npm run build:lib` — build the installable library into `dist/` (React, MUI and Emotion are peer dependencies)
+- `npm run build-storybook` — static Storybook (published to GitHub Pages by `.github/workflows/storybook.yml`)
+
+## Library rules
+
+- Everything a consumer can use must be exported from `src/index.ts`.
+- The library never loads fonts or global CSS; apps load Roboto themselves (see README).
+- Every story file sets `parameters.design` to the component's Figma node (Storybook "Design" tab).

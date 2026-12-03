@@ -7,6 +7,10 @@ import cancelIcon from '../../assets/icons/cancel.svg';
 const meta = {
   title: 'Components/TextField',
   component: TextField,
+  parameters: {
+    // "Design" tab: the component in Figma (Material 3 Design Kit).
+    design: { type: 'figma', url: 'https://www.figma.com/design/RpN8wnLTVCQHhArDJDKuQp/Material-3-Design-Kit--Community-?node-id=52798-24373' },
+  },
   args: {
     variant: 'filled',
     label: 'Label',
