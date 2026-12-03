@@ -133,6 +133,14 @@ Use the **Figma MCP server** to keep this component in sync with the design kit.
 To push a design back **into** Figma (`use_figma`), the target file must be an editable copy — the
 Community kit is read-only. Load the `figma-use` skill before any write.
 
+### Known Figma ↔ code differences (to validate)
+
+- Figma set "Button - outline" spells its State option `Presssed` (typo). Code has no such prop; rename in Figma.
+- Figma's `Show icon` defaults to **on**; in code the icon is opt-in (no `icon` prop = no icon). This is intentional:
+  only add an icon when it reinforces the label.
+- The Figma "Button documentation" frame mirrors this guide in sections **07 Agentic documentation** and
+  **08 Code & MCP**, and each Button component set description points back to this file. Keep them in sync.
+
 ## 9. Agent checklist before finishing
 
 - [ ] Exactly one `filled` button per region (or none).
